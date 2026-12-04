@@ -24,7 +24,7 @@ export function SiteHeader() {
           {status === "signed-in" && user ? (
             <Link
               href="/account"
-              className="hidden max-w-[11rem] truncate rounded-full bg-cream px-3 py-2 text-sm font-bold sm:block"
+              className="block max-w-[7.5rem] truncate rounded-full bg-cream px-3 py-2 text-sm font-bold sm:max-w-[11rem]"
               title="Your anonymous nickname"
             >
               {user.nickname}
