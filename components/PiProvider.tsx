@@ -23,6 +23,13 @@ const PiContext = createContext<PiContextValue | null>(null);
 
 const AUTH_TIMEOUT_MS = 20_000;
 
+/**
+ * The Pi SDK only allows createPayment after authenticate() has run with the
+ * "payments" scope in this page load. A session restored from our cookie
+ * hasn't done that, so pay() re-authenticates first (quick once consented).
+ */
+let piAuthedThisPage = false;
+
 /** Pi found a payment the user started but never finished: settle it. */
 async function handleIncomplete(payment: PiPaymentDTO) {
   try {
@@ -81,6 +88,7 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
           ),
         ),
       ]);
+      piAuthedThisPage = true;
       step = "server";
       const res = await api<{ user: HearthUser; token: string }>("/api/auth", {
         method: "POST",
@@ -111,10 +119,18 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
       new Promise<"completed" | "cancelled">((resolve, reject) => {
         const Pi = getPi();
         if (!Pi) return reject(new Error("Please open Hearth in the Pi Browser to pay."));
-        api<{ amount: number; memo: string }>(`/api/payments/quote`, {
-          method: "POST",
-          body: JSON.stringify({ purpose, ...extra }),
-        })
+        const ready = piAuthedThisPage
+          ? Promise.resolve()
+          : Pi.authenticate(["username", "payments"], handleIncomplete).then(() => {
+              piAuthedThisPage = true;
+            });
+        ready
+          .then(() =>
+            api<{ amount: number; memo: string }>(`/api/payments/quote`, {
+              method: "POST",
+              body: JSON.stringify({ purpose, ...extra }),
+            }),
+          )
           .then(({ amount, memo }) => {
             Pi.createPayment(
               { amount, memo, metadata: { purpose, ...extra } },

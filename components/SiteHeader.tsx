@@ -17,7 +17,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/crisis"
-            className="rounded-full bg-alert-soft px-3 py-2 text-sm font-bold text-alert hover:bg-alert hover:text-white"
+            className="whitespace-nowrap rounded-full bg-alert-soft px-3 py-2 text-sm font-bold text-alert hover:bg-alert hover:text-white"
           >
             Need help now?
           </Link>
