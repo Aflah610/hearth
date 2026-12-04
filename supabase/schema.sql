@@ -138,3 +138,11 @@ alter table messages            enable row level security;
 alter table reports             enable row level security;
 alter table checkins            enable row level security;
 alter table agent_subscriptions enable row level security;
+
+-- API access: our server only --------------------------------------------
+-- The project is created with "grant API access to new tables" OFF, so the
+-- public anon key and logged-in Supabase users get nothing. Only the
+-- service role (used by our API routes) can reach these tables.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+revoke all on all tables in schema public from anon, authenticated;
