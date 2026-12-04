@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Hearth palette: white, soft butter yellow, warm charcoal.
+ * Deliberately avoids Pi's purple and gold.
+ */
+@theme {
+  --color-cream: #fffbf1;
+  --color-butter: #fff1c7;
+  --color-sun: #f6d26b;
+  --color-sun-deep: #e9b93c;
+  --color-ink: #2b2521;
+  --color-muted: #6f655c;
+  --color-line: #efe7d8;
+  --color-sky: #e3eef6;
+  --color-sage: #e2eee3;
+  --color-blush: #fae5dd;
+  --color-sand: #f4ede1;
+  --color-alert: #b4412f;
+  --color-alert-soft: #fdecea;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun-deep);
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+@utility btn-soft {
+  @apply btn bg-butter text-ink hover:bg-sun;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:bg-cream;
+}
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-white;
+}
+@utility eyebrow {
+  @apply text-xs font-extrabold tracking-[0.12em] text-muted uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+.animate-breathe {
+  animation: breathe 8s ease-in-out infinite;
 }
