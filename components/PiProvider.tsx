@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api, getPi, setToken, type PiPaymentDTO } from "@/lib/pi-client";
+import { api, getPi, looksLikePiBrowser, setToken, type PiPaymentDTO } from "@/lib/pi-client";
 
 export interface HearthUser {
   nickname: string;
@@ -52,19 +52,36 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = useCallback(async () => {
     setError(null);
+    const inPiBrowser = looksLikePiBrowser();
     const Pi = getPi();
     if (!Pi) {
-      setError("Please open Hearth in the Pi Browser to sign in.");
+      setError(
+        inPiBrowser
+          ? "The Pi sign-in tool didn't load. Check your connection and reload the page."
+          : "Please open Hearth in the Pi Browser to sign in.",
+      );
       return false;
     }
     setStatus("signing-in");
+    let step = "pi";
     try {
       const auth = await Promise.race([
         Pi.authenticate(["username", "payments"], handleIncomplete),
         new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error("Please open Hearth in the Pi Browser to sign in.")), AUTH_TIMEOUT_MS),
+          setTimeout(
+            () =>
+              reject(
+                new Error(
+                  inPiBrowser
+                    ? "Pi didn't answer the sign-in request. Check that Pi Sign-In is set up for this app in the Developer Portal."
+                    : "Please open Hearth in the Pi Browser to sign in.",
+                ),
+              ),
+            AUTH_TIMEOUT_MS,
+          ),
         ),
       ]);
+      step = "server";
       const res = await api<{ user: HearthUser; token: string }>("/api/auth", {
         method: "POST",
         body: JSON.stringify({ accessToken: auth.accessToken }),
@@ -74,7 +91,9 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
       setStatus("signed-in");
       return true;
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Sign-in failed. Please try again.");
+      const detail = e instanceof Error ? e.message : typeof e === "string" ? e : JSON.stringify(e);
+      console.error(`[hearth] sign-in failed at ${step}`, e);
+      setError(step === "server" ? `Hearth couldn't confirm your sign-in: ${detail}` : detail || "Sign-in failed. Please try again.");
       setStatus("guest");
       return false;
     }
