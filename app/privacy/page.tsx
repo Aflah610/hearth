@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = { title: "Privacy policy" };
 
-// DRAFT: have it reviewed (ideally by a lawyer familiar with India's DPDP Act 2023)
-// and fill in the [bracketed] details before submission.
-const UPDATED = "December 2026";
-
-const SECTIONS: { h: string; p: string[] }[] = [
+// Written for a hackathon launch. Before Mainnet, have it reviewed by someone
+// familiar with India's Digital Personal Data Protection Act 2023.
+const SECTIONS: LegalSection[] = [
   {
     h: "Who we are",
     p: [
-      "Hearth is a mental wellness app that runs inside the Pi Browser. It is operated by [legal name / entity], [country]. Contact: [in-app support channel or contact address].",
+      "Hearth is a mental wellness app that runs inside the Pi Browser. It is built and run by the Hearth team, an independent developer based in India. Hearth is not made or endorsed by Pi Network.",
+      "Questions or requests about your data: contact the Hearth team through the Hearth app page in the Pi Browser.",
     ],
   },
   {
@@ -19,15 +19,26 @@ const SECTIONS: { h: string; p: string[] }[] = [
       "Pi account details: your Pi user ID and Pi username, provided by the Pi Authentication SDK when you sign in. We never ask for your Pi wallet passphrase.",
       "An anonymous nickname we create for you. Other users only ever see this nickname, never your Pi username.",
       "Your check-in answers and scores, daily mood check-ins, and, when those features launch, your chats with AI companions, peer listeners and psychologists.",
-      "Payment records: the Pi payment ID, amount, purpose and transaction ID.",
-      "We do not collect your email address, phone number, real name or location history. To show the right crisis helplines we use your approximate country from your connection; we do not store it.",
+      "Payment records: the Pi payment ID, amount, purpose and blockchain transaction ID.",
+      "We do not collect your email address, phone number, real name, contacts or location history. To show the right crisis helplines we use your approximate country from your connection; we do not store it.",
+      "If you take a check-in without signing in, your result stays on your device only and is not sent to us.",
     ],
   },
   {
     h: "How we use it",
     p: [
-      "To show your results, provide the support you choose, process Pi payments, keep the community safe (including detecting crisis situations and handling reports), and improve Hearth.",
+      "To show your results, provide the support you choose, process Pi payments, keep the community safe (including detecting crisis situations and handling reports), and fix problems in Hearth.",
       "We never sell your data, never use it for advertising, and never share it with employers, insurers or data brokers.",
+    ],
+  },
+  {
+    h: "Who we share it with",
+    p: [
+      "Pi Network, to sign you in and process payments. Pi sees payment details, not your check-ins or chats.",
+      "Our hosting and database providers (Vercel and Supabase), who store data for us and may not use it for anything else.",
+      "Our AI provider, Anthropic, only for the messages you send to an AI companion, to generate a reply. Under its commercial terms Anthropic does not train its models on this data.",
+      "The psychologist you book, for your own sessions only.",
+      "Authorities, only where the law requires it or where it is needed to protect someone's life.",
     ],
   },
   {
@@ -40,7 +51,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "AI companions",
     p: [
-      "AI companions are wellness support, not therapy, and cannot diagnose or advise on medication. Messages you send to an AI companion are processed by our AI provider [provider name] to generate a reply, under terms that do not allow them to train on your data.",
+      "AI companions are wellness support, not therapy. They cannot diagnose you or advise on medication, and they can make mistakes.",
     ],
   },
   {
@@ -52,13 +63,13 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Your choices",
     p: [
-      "You can delete all your data at any time from the Your data page. This permanently removes your account, check-ins and chats. Payment records are kept only as long as needed for accounting and are no longer linked to you.",
-      "Data is kept until you delete it, or for [24] months after your last sign-in, after which it is deleted automatically.",
+      "You can see what account details we hold, and delete all your data at any time, from the Your data page. Deleting permanently removes your account, check-ins and chats. Payment records are kept only as long as needed for accounting and are no longer linked to you.",
+      "We keep your data until you delete it. We may delete accounts that have not been used for 24 months.",
     ],
   },
   {
     h: "Age",
-    p: ["Hearth is for adults aged 18 and over."],
+    p: ["Hearth is for adults aged 18 and over. We do not knowingly collect data from anyone under 18."],
   },
   {
     h: "Changes",
@@ -68,23 +79,11 @@ const SECTIONS: { h: string; p: string[] }[] = [
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-xl pt-8">
-      <p className="eyebrow">Last updated {UPDATED}</p>
-      <h1 className="mt-2 text-3xl font-extrabold">Privacy policy</h1>
-      <p className="mt-3 text-lg text-muted">
-        Your mental health is personal. Hearth is built to collect as little as possible and to protect what it does
-        keep.
-      </p>
-      {SECTIONS.map((s) => (
-        <section key={s.h} className="mt-8">
-          <h2 className="text-xl font-extrabold">{s.h}</h2>
-          {s.p.map((t) => (
-            <p key={t} className="mt-3 leading-relaxed">
-              {t}
-            </p>
-          ))}
-        </section>
-      ))}
-    </article>
+    <LegalPage
+      title="Privacy policy"
+      updated="4 December 2026"
+      intro="Your mental health is personal. Hearth is built to collect as little as possible and to protect what it does keep."
+      sections={SECTIONS}
+    />
   );
 }
