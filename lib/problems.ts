@@ -110,6 +110,7 @@ export const PROBLEMS: Problem[] = [
     screenings: ["asrs"],
     agentLive: false,
     tint: "sage",
+    image: "/cards/adhd.webp",
   },
   {
     slug: "ptsd",
