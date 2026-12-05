@@ -100,6 +100,7 @@ export const PROBLEMS: Problem[] = [
     screenings: ["ocd-checkin"],
     agentLive: false,
     tint: "sky",
+    image: "/cards/ocd.webp",
   },
   {
     slug: "adhd",
