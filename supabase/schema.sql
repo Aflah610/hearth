@@ -127,6 +127,17 @@ create table if not exists agent_subscriptions (
   unique (user_id, problem)
 );
 
+-- Feedback from users -------------------------------------------------------
+create table if not exists feedback (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid references users(id) on delete cascade,
+  topic       text not null check (topic in ('bug','idea','safety','data','other')),
+  message     text not null,            -- encrypted
+  status      text not null default 'new' check (status in ('new','read','done')),
+  created_at  timestamptz not null default now()
+);
+create index if not exists feedback_user_idx on feedback(user_id, created_at desc);
+
 -- Lock everything down ---------------------------------------------------
 alter table users               enable row level security;
 alter table assessments         enable row level security;
@@ -138,6 +149,7 @@ alter table messages            enable row level security;
 alter table reports             enable row level security;
 alter table checkins            enable row level security;
 alter table agent_subscriptions enable row level security;
+alter table feedback            enable row level security;
 
 -- API access: our server only --------------------------------------------
 -- The project is created with "grant API access to new tables" OFF, so the

@@ -8,7 +8,7 @@ const SECTIONS: LegalSection[] = [
   {
     h: "About these terms",
     p: [
-      "These terms are an agreement between you and the Hearth team, an independent developer based in India. By signing in to or using Hearth you agree to them. If you do not agree, please do not use Hearth.",
+      "These terms are an agreement between you and the Hearth team, based in India. By signing in to or using Hearth you agree to them. If you do not agree, please do not use Hearth.",
       "Hearth runs inside the Pi Browser. It is not made or endorsed by Pi Network, and your use of Pi is also covered by Pi Network's own terms.",
     ],
   },
@@ -88,7 +88,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     h: "Law",
-    p: ["These terms are governed by the laws of India."],
+    p: ["These terms are governed by the laws of India. Questions about these terms: write to us on the Feedback page in Hearth."],
   },
 ];
 

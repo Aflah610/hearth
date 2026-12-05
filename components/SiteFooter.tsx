@@ -19,6 +19,9 @@ export function SiteFooter() {
           <Link href="/terms" className="hover:underline">
             Terms
           </Link>
+          <Link href="/feedback" className="hover:underline">
+            Feedback
+          </Link>
           <Link href="/account" className="hover:underline">
             Your data
           </Link>

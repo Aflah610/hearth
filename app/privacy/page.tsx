@@ -9,8 +9,8 @@ const SECTIONS: LegalSection[] = [
   {
     h: "Who we are",
     p: [
-      "Hearth is a mental wellness app that runs inside the Pi Browser. It is built and run by the Hearth team, an independent developer based in India. Hearth is not made or endorsed by Pi Network.",
-      "Questions or requests about your data: contact the Hearth team through the Hearth app page in the Pi Browser.",
+      "Hearth is a mental wellness app that runs inside the Pi Browser. It is built and run by the Hearth team, based in India. Hearth is not made or endorsed by Pi Network.",
+      "Questions or requests about your data: write to us on the Feedback page in Hearth.",
     ],
   },
   {
