@@ -121,6 +121,7 @@ export const PROBLEMS: Problem[] = [
     agentLive: false,
     psychologistFirst: true,
     tint: "blush",
+    image: "/cards/ptsd.webp",
   },
 ];
 
